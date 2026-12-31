@@ -1,0 +1,18 @@
+name: yearform
+on:
+  schedule: [{ cron: "17 4 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: henriwtf/yearform@v1
+        with:
+          shape: ring
+          colors: ember
+      - name: Push the pictures to the branch "yearform"
+        run: |
+          cd dist && git init -q -b yearform && git add .
+          git -c user.name=yearform -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" yearform
